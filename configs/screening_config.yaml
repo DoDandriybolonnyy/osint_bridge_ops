@@ -1,0 +1,49 @@
+clip_model: "ViT-B-32"
+clip_pretrained: "laion2b_s34b_b79k"
+softmax_temperature: 0.03
+min_aerial_score: 0.55
+
+positive_prompts:
+  - "aerial drone footage of terrain, forest, field, or ruined buildings from above"
+  - "first person view FPV drone flight over abandoned industrial structures or landscape"
+  - "thermal infrared drone camera view of fields, trees, and landscape at night"
+  - "top-down satellite imagery of agricultural fields, roads, and forest belts"
+
+negative_prompts:
+  person_closeup: "close-up portrait of a person, presenter, or vlogger talking to camera"
+  text_slide: "text slide, logo banner, title card, news graphic, or words on plain background"
+  controller_ui: "drone remote controller screen recording with telemetry HUD, radar compass, zoom icons, and menu buttons"
+  split_screen_ui: "split screen drone app interface showing side by side thermal and daylight camera panels with UI overlays"
+  indoor_studio: "indoor office, studio room, desk, or hands holding a drone controller"
+  ground_level: "handheld eye-level photo of people walking or standing in a hallway, building corridor, or city street"
+
+biome_prompts:
+  forest_belt: "aerial view of forest, dense trees, pine woodland, or tree line belt"
+  arable_field: "aerial view of open agricultural farmland, flat field, or rural meadow"
+  urban_ruins: "aerial or FPV view of abandoned concrete buildings, urban ruins, or destroyed structures"
+  industrial: "aerial view of factory, warehouse, power plant, or industrial complex"
+  road_network: "aerial view of highway, asphalt road, bridge, or dirt track crossing terrain"
+
+season_prompts:
+  winter_snow: "winter landscape covered in white snow, frost, and bare trees"
+  mud_offseason: "autumn or early spring overcast terrain with brown mud, dry grass, and bare branches"
+  green_summer: "summer landscape with bright green trees, lush foliage, and green grass"
+
+detector:
+  enabled: true
+  model_name: "yolo11n.pt"
+  conf_threshold: 0.35
+  imgsz: 640
+  max_box_area_ratio: 0.25
+  skip_sensors: ["satellite_eo", "lwir_thermal"]
+  forbidden_classes_clean:
+    - "person"
+    - "car"
+    - "truck"
+    - "bus"
+    - "motorcycle"
+    - "train"
+    - "airplane"
+    - "boat"
+  forbidden_classes_hardneg:
+    - "person"

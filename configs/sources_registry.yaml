@@ -1,0 +1,102 @@
+sources:
+  - source_id: "tg_recon_pilot_01"
+    platform: "telegram"
+    handle_or_query: "example_aerorecon_channel"  # Замінити на реальний handle
+    enabled: false
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["forest_belt", "arable_field"]
+    expected_seasons: ["winter_snow", "mud_offseason"]
+    include_keywords: ["розвідка", "посадка", "тепловізор", "mavic", "скид"]
+    exclude_keywords: ["збір на", "інтерв'ю", "рекрутинг", "мем", "анонс"]
+    min_duration_sec: 15
+    max_duration_sec: 420
+    min_height_px: 480
+    max_file_size_mb: 150
+    date_from: "2025-11-01"
+
+  - source_id: "yt_winter_forest_eo"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:drone flight winter forest snow -shorts -review -unboxing -relaxing -music mavic 3t thermal footage night -vlog -wildlife"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital"]
+    expected_biomes: ["forest_belt", "arable_field"]
+    expected_seasons: ["winter_snow"]
+    include_keywords: ["drone", "mavic", "winter", "forest", "snow", "flight", "aerial"]
+    exclude_keywords: ["review", "unboxing", "tutorial", "comparison", "crash compilation"]
+    min_duration_sec: 20
+    max_duration_sec: 420
+    min_height_px: 720
+    max_file_size_mb: 250
+    date_from: "2019-01-01"
+
+  - source_id: "yt_fpv_urban_ruins"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:fpv drone bando abandoned building urban flight -shorts -review -build mavic 3t thermal footage night -vlog -wildlife"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["fpv_analog"]
+    expected_biomes: ["urban_ruins"]
+    expected_seasons: ["mud_offseason"]
+    include_keywords: ["fpv", "bando", "abandoned", "urban", "flight", "freestyle"]
+    exclude_keywords: ["review", "unboxing", "build", "tutorial", "simulator", "liftoff", "wildlife", "india", "vlog", "found", "promo", "division"]
+    min_duration_sec: 20
+    max_duration_sec: 420
+    min_height_px: 480
+    max_file_size_mb: 250
+    date_from: "2019-01-01"
+
+  - source_id: "yt_thermal_drone_field"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:dji mavic 3t thermal camera test flight footage night -guide -how -review -news -cat -pet -firefighter -responders -explained -pilot 2 -screen recording -split screen -controller -rc pro"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow"]
+    include_keywords: ["thermal", "mavic 3t", "h20t", "h30t", "flir", "infrared", "night"]
+    exclude_keywords:
+      - "review"
+      - "unboxing"
+      - "guide"
+      - "how "
+      - "what to expect"
+      - "honest"
+      - "real talk"
+      - "first responders"
+      - "firefighter"
+      - "lost cat"
+      - "lost dog"
+      - "pet"
+      - "invisibility"
+      - "cloak"
+      - "news"
+      - "explained"
+      - "pilot 2"
+      - "screen recording"
+      - "split screen"
+      - "controller"
+      - "rc pro"
+      - "night scene"
+    min_duration_sec: 20
+    max_duration_sec: 360
+    min_height_px: 480
+    max_file_size_mb: 200
+    date_from: "2021-01-01"
+
+  - source_id: "stac_s2_nadir_fields"
+    platform: "stac"
+    handle_or_query: "https://earth-search.aws.element84.com/v1"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["satellite_eo"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["green_summer", "winter_snow"]
+    stac_collection: "sentinel-2-l2a"
+    bbox: [24.00, 49.55, 24.20, 49.70]
+    max_cloud_cover: 10.0
+    asset_key: "visual"
+    min_height_px: 512
+    date_from: "2026-06-01"
+    date_to: "2026-08-31"

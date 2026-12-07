@@ -1,0 +1,10 @@
+copy_mode: "copy"                 # copy (ізольований пакет для переносу в data_ops_lab) або hardlink
+create_empty_obb_labels: true     # Створювати порожні .txt для YOLO11-OBB негативів (direct_release_negative)
+tier1_min_aerial_score: 0.80      # Мінімальний CLIP-скор для Tier 1 (без обов'язкової перевірки анотатором)
+clean_qa_sample_ratio: 0.15       # 15% чистих Tier 1 кадрів додатково йдуть у Label Studio на вибірковий QA
+split_ratios:
+  train: 0.80
+  val: 0.10
+  test: 0.10
+label_studio_image_prefix: "/data/local-files/?d="   # Має збігатися з LOCAL_FILES_DOCUMENT_ROOT у data_ops_lab
+label_studio_max_batch_size: 200                     # Максимальний розмір одного батчу на анотатора

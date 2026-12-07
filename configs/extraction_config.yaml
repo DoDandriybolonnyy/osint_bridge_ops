@@ -1,0 +1,41 @@
+intro_trim_pct: 0.05            # Відрізати перші 5% відео (заставки/логотипи)
+outro_trim_pct: 0.05            # Відрізати останні 5% відео (титри/підписки)
+min_resolution_px: 320          # Мінімальна сторона кадру після кропу
+probes_per_bucket: 4            # Скільки кандидатів перевіряти в кожному часовому сегменті
+tile_size_px: 640               # Розмір тайлу для супутникових знімків (під YOLO)
+tile_max_black_ratio: 0.15      # Макс. частка чорних пікселів у тайлі
+osd_static_ratio_threshold: 0.008  # >0.8% статичних різких пікселів = ризик OSD/вотермарки
+jpeg_quality: 92
+
+sensor_gates:
+  eo_digital:
+    min_laplacian_var: 80.0
+    min_brightness: 25.0
+    max_brightness: 230.0
+    min_contrast_std: 18.0
+    max_ssim_similarity: 0.85
+    border_crop_pct: 0.0
+
+  fpv_analog:
+    min_laplacian_var: 25.0
+    min_brightness: 20.0
+    max_brightness: 235.0
+    min_contrast_std: 15.0
+    max_ssim_similarity: 0.85
+    border_crop_pct: 0.08
+
+  lwir_thermal:
+    min_laplacian_var: 15.0
+    min_brightness: 15.0
+    max_brightness: 240.0
+    min_contrast_std: 12.0
+    max_ssim_similarity: 0.88
+    border_crop_pct: 0.13
+
+  satellite_eo:
+    min_laplacian_var: 30.0
+    min_brightness: 20.0
+    max_brightness: 235.0
+    min_contrast_std: 14.0
+    max_ssim_similarity: 0.90
+    border_crop_pct: 0.0

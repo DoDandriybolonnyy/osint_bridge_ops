@@ -1,0 +1,9 @@
+python -m src.run_ingest --platform youtube --max-per-source 5 # dry-run
+
+python -m src.run_ingest --platform youtube --execute --max-per-source 3 # реальний запуск, обмеження на 3 відео з одного джерела
+# перевірка бази
+sqlite3 data/ops_state.db "SELECT platform, source_id, COUNT(*) AS cnt, ROUND(AVG(duration_sec)) AS avg_dur, ROUND(AVG(height)) AS avg_h FROM raw_assets GROUP BY platform, source_id;"
+
+docker compose build && docker compose run --rm osint-ingestor --max-per-source 2
+
+Якщо потрібна саме нативна аналогова картинка (DVR), змініть запит на ytsearch50:fpv analog dvr bando flight osd -shorts -review -simulator

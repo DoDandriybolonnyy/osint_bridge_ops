@@ -1,0 +1,77 @@
+dataset_version: "osint_bg_v0.1"
+background_ratio_target: 0.10  # Цільова частка фонів у тренувальному батчі
+
+cells:
+  # --- EO Digital (yt_winter_forest_eo; пізніше tg_recon_pilot_01) ---
+  - cell_id: "eo_oblique_forest_winter_clean"
+    priority: "P0"
+    sensor_type: "eo_digital"
+    camera_angle: "oblique_30_60"
+    biome: "forest_belt"
+    season: "winter_snow"
+    background_class: "clean_terrain"
+    target_frames: 300
+    max_frames_per_video: 15   # Anti-bias: мін. 20 різних відео на комірку
+
+  - cell_id: "eo_oblique_field_winter_clean"
+    priority: "P1"
+    sensor_type: "eo_digital"
+    camera_angle: "oblique_30_60"
+    biome: "arable_field"
+    season: "winter_snow"
+    background_class: "clean_terrain"
+    target_frames: 200
+    max_frames_per_video: 15
+
+  # --- FPV Analog (yt_fpv_urban_ruins) ---
+  - cell_id: "fpv_analog_urban_mud_hardneg"
+    priority: "P0"
+    sensor_type: "fpv_analog"
+    camera_angle: "low_fpv"
+    biome: "urban_ruins"
+    season: "mud_offseason"
+    background_class: "hard_negative"
+    target_frames: 400
+    max_frames_per_video: 10
+
+  # --- LWIR Thermal (yt_thermal_drone_field; пізніше tg_recon_pilot_01) ---
+  - cell_id: "lwir_nadir_field_winter_hardneg"
+    priority: "P1"
+    sensor_type: "lwir_thermal"
+    camera_angle: "nadir_90"
+    biome: "arable_field"
+    season: "winter_snow"
+    background_class: "hard_negative"
+    target_frames: 250
+    max_frames_per_video: 12
+
+  - cell_id: "lwir_oblique_forest_winter_hardneg"
+    priority: "P1"
+    sensor_type: "lwir_thermal"
+    camera_angle: "oblique_30_60"
+    biome: "forest_belt"
+    season: "winter_snow"
+    background_class: "hard_negative"
+    target_frames: 250
+    max_frames_per_video: 12
+
+  # --- Satellite EO (stac_s2_nadir_fields) ---
+  - cell_id: "sat_nadir_field_summer_clean"
+    priority: "P1"
+    sensor_type: "satellite_eo"
+    camera_angle: "nadir_90"
+    biome: "arable_field"
+    season: "green_summer"
+    background_class: "clean_terrain"
+    target_frames: 100
+    max_frames_per_video: 5
+
+  - cell_id: "sat_nadir_forest_summer_clean"
+    priority: "P2"
+    sensor_type: "satellite_eo"
+    camera_angle: "nadir_90"
+    biome: "forest_belt"
+    season: "green_summer"
+    background_class: "clean_terrain"
+    target_frames: 100
+    max_frames_per_video: 5

@@ -1,0 +1,7 @@
+phash_max_hamming: 8            # <= 8 із 64 біт = близький дублікат (перекодування/репост)
+embedding_enabled: true         # Етап 2: CLIP-ембединги
+embedding_model: "ViT-B-32"     # Легка модель (~350 МБ), підходить і для Кроку 5
+embedding_pretrained: "laion2b_s34b_b79k"
+embedding_batch_size: 16        # Безпечний розмір батчу для GPU (6 ГБ) і CPU
+embedding_max_cosine_sim: 0.92  # >= 0.92 косинусної схожості = візуальний клон
+same_sensor_only: true          # Порівнювати лише в межах одного SensorType

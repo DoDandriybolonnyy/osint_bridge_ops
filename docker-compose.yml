@@ -1,0 +1,20 @@
+services:
+  osint-ingestor:
+    build: .
+    container_name: osint_bridge_ingestor
+    env_file:
+      - .env
+    read_only: true
+    tmpfs:
+      - /tmp:size=256M
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g
+    cpus: "2.0"
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data:rw
+    # За замовчуванням безпечний dry-run; для реального збору додайте --execute
+    command: ["--max-per-source", "3"]

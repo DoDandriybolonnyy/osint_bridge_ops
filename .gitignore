@@ -1,0 +1,22 @@
+# Секрети та Telegram-сесії (КРИТИЧНО)
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+
+# Дані, БД та тимчасові файли
+data/
+*.db
+*.db-wal
+*.db-shm
+*.part
+*.log
+*.pt
+
+# Python та IDE
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
