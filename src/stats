@@ -1,0 +1,9 @@
+python -m src.report_stats
+# Лише одна платформа
+python -m src.report_stats --platform telegram
+
+# Експорт таблиці джерел у CSV
+python -m src.report_stats --csv data/reports/shahed_sources_stats.csv
+
+# Перевірка іншої бази проєкту
+python -m src.report_stats --db data/ops_state.db

@@ -9,6 +9,7 @@ from src.harvesters.youtube_harvester import harvest_youtube_source
 from src.matrix_manager import build_harvest_plans, load_configs
 from src.state_db import StateDB
 from src.harvesters.stac_harvester import harvest_stac_source
+from src.harvesters.reddit_harvester import harvest_reddit_source
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger(__name__)
@@ -25,7 +26,7 @@ async def main() -> None:
     parser.add_argument("--execute", action="store_true", help="Реальне завантаження (інакше dry-run)")
     parser.add_argument(
         "--platform",
-        choices=["telegram", "youtube", "stac"],
+        choices=["telegram", "youtube", "stac", "reddit"],
         default=None,
         help="Запустити лише конкретну платформу",
     )
@@ -59,6 +60,8 @@ async def main() -> None:
             res = harvest_youtube_source(plan, db, args.raw_dir, args.max_per_source, dry_run)
         elif src.platform == "stac":
             res = harvest_stac_source(plan, db, args.raw_dir, args.max_per_source, dry_run)
+        elif src.platform == "reddit":
+            res = harvest_reddit_source(plan, db, args.raw_dir, args.max_per_source, dry_run)
         else:
             continue
 

@@ -1,0 +1,45 @@
+clip_model: "ViT-B-32"
+clip_pretrained: "laion2b_s34b_b79k"
+softmax_temperature: 0.03
+min_aerial_score: 0.50
+
+positive_prompts:
+  - "air-to-air drone camera view of a delta-wing shahed drone flying in the sky or above terrain"
+  - "air-to-air view of a sleek jet-powered suicide drone or cruise missile silhouette flying in the sky"
+  - "thermal infrared night camera footage showing a bright glowing flying drone or jet UAV with hot exhaust plume"
+  - "ground-to-air video of a fixed-wing or delta-wing attack drone flying against daytime or twilight sky"
+
+negative_prompts:
+  news_studio: "TV news anchor, journalist, presenter, or commentator speaking in a studio with lower-third graphics"
+  text_map_graphic: "text slide, alert map of Ukraine, infographic diagram, specification chart, or logo banner"
+  ground_wreckage: "broken drone debris, crashed wreckage lying on the ground, museum exhibit, or people inspecting fragments"
+  fire_explosion_ground: "burning apartment building, firefighters extinguishing fire at night, smoke over city buildings"
+  game_simulator: "video game flight simulator HUD, 3D CGI render, or stylized computer graphics"
+  indoor_talking: "indoor room, interview, press conference, or close-up portrait of a person talking"
+  promo_slideshow: "promotional video banner, static photo collage with big bold caption text, arrows, red circles, or YouTube thumbnail overlay"
+
+biome_prompts:
+  forest_belt: "aerial or sky view above forest, tree lines, or woodland"
+  arable_field: "aerial or sky view above open farmland, fields, or flat horizon"
+  urban_ruins: "sky or aerial view above city skyline, urban rooftops, or buildings"
+  industrial: "aerial view above industrial facility, power plant, or warehouse"
+  road_network: "aerial view above highway, roads, or open sky horizon"
+
+season_prompts:
+  winter_snow: "winter overcast sky, snow-covered terrain, or cold night thermal view"
+  mud_offseason: "autumn or early spring overcast sky, grey clouds, or bare ground"
+  green_summer: "summer clear blue sky, bright daylight, or green landscape"
+
+detector:
+  # Для збору ТАРГЕТІВ (а не чистих фонів) забороняємо лише крупні плани людей/ведучих,
+  # але НЕ забороняємо airplane, бо YOLO часто маркує Shahed/Geran-5 саме як airplane.
+  enabled: true
+  model_name: "yolo11n.pt"
+  conf_threshold: 0.45
+  imgsz: 640
+  max_box_area_ratio: 0.40
+  skip_sensors: ["satellite_eo", "lwir_thermal"]
+  forbidden_classes_clean:
+    - "person"
+  forbidden_classes_hardneg:
+    - "person"

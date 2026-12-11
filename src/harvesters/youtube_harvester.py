@@ -63,21 +63,27 @@ def harvest_youtube_source(
     }
 
     flat_opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "extract_flat": "in_playlist",
-        "skip_download": True,
-        "ignoreerrors": True,
+     "quiet": True,
+     "no_warnings": True,
+     "extract_flat": "in_playlist",
+     "playlistend": 250,
+     "socket_timeout": 15,
+     "retries": 2,
+     "skip_download": True,
+     "ignoreerrors": True,
     }
     with yt_dlp.YoutubeDL(flat_opts) as ydl:
         search_res = ydl.extract_info(src.handle_or_query, download=False)
         entries = search_res.get("entries", [search_res]) if search_res else []
 
     detail_opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "skip_download": True,
-        "ignoreerrors": True,
+     "quiet": True,
+     "no_warnings": True,
+     "socket_timeout": 15,
+     "retries": 2,
+     "skip_download": True,
+     "ignoreerrors": True,
+     "remote_components": ["ejs:github"],
     }
 
     for flat_entry in entries:
@@ -90,21 +96,26 @@ def harvest_youtube_source(
             logger.info("[SKIP-DUP] YT already in DB: %s id=%s", src.source_id, vid_id)
             continue
 
-        # Відсіюємо YouTube Shorts і невідповідну тривалість ще до запиту метаданих
+        # Відсіюємо YouTube Shorts лише якщо джерело явно містить "-shorts"
         flat_url = flat_entry.get("url") or ""
-        if "/shorts/" in flat_url:
+        if "/shorts/" in flat_url and "-shorts" in (src.handle_or_query or "").lower():
             stats["rej_dur"] += 1
             continue
 
         flat_dur = flat_entry.get("duration")
-        if flat_dur is not None and not (src.min_duration_sec <= flat_dur <= src.max_duration_sec):
-            stats["rej_dur"] += 1
-            continue
+        if flat_dur is not None:
+            if flat_dur < src.min_duration_sec or flat_dur > src.max_duration_sec:
+                stats["rej_dur"] += 1
+                continue
 
         flat_title = (flat_entry.get("title") or "").lower()
         if any(ex.lower() in flat_title for ex in src.exclude_keywords):
             stats["rej_kw"] += 1
             continue
+        if flat_title and src.include_keywords:
+            if not any(inc.lower() in flat_title for inc in src.include_keywords):
+                stats["rej_kw"] += 1
+                continue
 
         url = flat_url if flat_url.startswith("http") else f"https://www.youtube.com/watch?v={vid_id}"
         with yt_dlp.YoutubeDL(detail_opts) as ydl:
@@ -153,6 +164,7 @@ def harvest_youtube_source(
         dl_opts = {
             "quiet": True,
             "no_warnings": True,
+            "remote_components": ["ejs:github"],
             "format": (
                 f"bestvideo[height>={src.min_height_px}][height<=1080][ext=mp4]/"
                 f"bestvideo[height>={src.min_height_px}][height<=1080]/"

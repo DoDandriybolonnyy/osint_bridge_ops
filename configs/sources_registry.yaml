@@ -17,7 +17,7 @@ sources:
 
   - source_id: "yt_winter_forest_eo"
     platform: "youtube"
-    handle_or_query: "ytsearch50:drone flight winter forest snow -shorts -review -unboxing -relaxing -music mavic 3t thermal footage night -vlog -wildlife"
+    handle_or_query: "ytsearch50:drone flight winter forest snow -shorts -review -unboxing -relaxing -music -vlog -wildlife"
     enabled: true
     trust_tier: "B"
     expected_sensors: ["eo_digital"]
@@ -33,7 +33,7 @@ sources:
 
   - source_id: "yt_fpv_urban_ruins"
     platform: "youtube"
-    handle_or_query: "ytsearch50:fpv drone bando abandoned building urban flight -shorts -review -build mavic 3t thermal footage night -vlog -wildlife"
+    handle_or_query: "ytsearch50:fpv drone bando abandoned building urban flight -shorts -review -build -vlog -wildlife"
     enabled: true
     trust_tier: "B"
     expected_sensors: ["fpv_analog"]
@@ -49,7 +49,7 @@ sources:
 
   - source_id: "yt_thermal_drone_field"
     platform: "youtube"
-    handle_or_query: "ytsearch50:dji mavic 3t thermal camera test flight footage night -guide -how -review -news -cat -pet -firefighter -responders -explained -pilot 2 -screen recording -split screen -controller -rc pro"
+    handle_or_query: "ytsearch50:mavic 3t thermal night flight footage -review -unboxing"
     enabled: true
     trust_tier: "B"
     expected_sensors: ["lwir_thermal"]
@@ -61,16 +61,11 @@ sources:
       - "unboxing"
       - "guide"
       - "how "
-      - "what to expect"
-      - "honest"
-      - "real talk"
       - "first responders"
       - "firefighter"
-      - "lost cat"
-      - "lost dog"
+      - "cat"
+      - "dog"
       - "pet"
-      - "invisibility"
-      - "cloak"
       - "news"
       - "explained"
       - "pilot 2"
@@ -78,9 +73,8 @@ sources:
       - "split screen"
       - "controller"
       - "rc pro"
-      - "night scene"
-    min_duration_sec: 20
-    max_duration_sec: 360
+    min_duration_sec: 15
+    max_duration_sec: 300
     min_height_px: 480
     max_file_size_mb: 200
     date_from: "2021-01-01"
@@ -100,3 +94,216 @@ sources:
     min_height_px: 512
     date_from: "2026-06-01"
     date_to: "2026-08-31"
+
+# =====================================================================
+  # TELEGRAM: Збір відео з дронів-перехоплювачів, МВГ та OSINT-каналів
+  # (увімкнути enabled: true після створення сервісної сесії та SOCKS5)
+  # =====================================================================
+
+  - source_id: "tg_ua_interceptors_shahed"
+    platform: "telegram"
+    handle_or_query: "REPLACE_WITH_UA_INTERCEPTOR_OR_AIRDEFENSE_CHANNEL"
+    enabled: false
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["forest_belt", "arable_field"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords:
+      - "шахед"
+      - "shahed"
+      - "герань"
+      - "герань-4"
+      - "герань-5"
+      - "герань 4"
+      - "герань 5"
+      - "реактивн"
+      - "перехоплен"
+      - "перехоплювач"
+      - "зенітний дрон"
+      - "збиття"
+      - "ударний бпла"
+      - "тепловізор"
+    exclude_keywords:
+      - "збір на"
+      - "банка"
+      - "монобанка"
+      - "інтерв'ю"
+      - "зведення"
+      - "карта тривог"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "дснс"
+      - "рятувальники"
+      - "мем"
+      - "рекрутинг"
+    min_duration_sec: 4
+    max_duration_sec: 240
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2026-01-01"
+
+  - source_id: "tg_osint_jet_geran_watch"
+    platform: "telegram"
+    handle_or_query: "REPLACE_WITH_OSINT_OR_MONITORING_CHANNEL"
+    enabled: false
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords:
+      - "герань-4"
+      - "герань-5"
+      - "герань 4"
+      - "герань 5"
+      - "герань-3"
+      - "geran-4"
+      - "geran-5"
+      - "реактивний шахед"
+      - "реактивна герань"
+      - "шахед у небі"
+      - "проліт шахеда"
+      - "політ бпла"
+    exclude_keywords:
+      - "інфографіка"
+      - "схема"
+      - "розбір уламків"
+      - "експозиція"
+      - "виставка"
+      - "музей"
+      - "інтерв'ю"
+      - "ефір"
+      - "марафон"
+      - "тривога"
+      - "наслідки удару"
+    min_duration_sec: 4
+    max_duration_sec: 180
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2026-01-01"
+
+  # =====================================================================
+  # YOUTUBE: 3 розділені пошукові профілі (UA/RU перехоплення, EN реактивні,
+  # та нічний/тепловізійний контур)
+  # =====================================================================
+
+  - source_id: "yt_ua_shahed_geran_intercept"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:перехоплення шахед дрон перехоплювач -новини -марафон"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "fpv_analog", "lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords:
+      - "шахед"
+      - "герань"
+      - "перехоплювач"
+      - "перехоплення"
+      - "збиття"
+      - "sting"
+      - "зенітн"
+    exclude_keywords:
+      - "новини"
+      - "марафон"
+      - "інтерв'ю"
+      - "експерт"
+      - "брифінг"
+      - "огляд"
+      - "подкаст"
+      - "чому"
+      - "що відомо"
+      - "характеристики"
+      - "наслідки"
+      - "пожежа"
+      - "уламки"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "yt_en_jet_shahed_geran45"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:interceptor drone shahed geran -news -explained"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords:
+      - "shahed"
+      - "geran"
+      - "geran-4"
+      - "geran-5"
+      - "sting"
+      - "interceptor"
+      - "intercepted"
+      - "shootdown"
+      - "wild hornets"
+    exclude_keywords:
+      - "why "
+      - "how "
+      - "what is"
+      - "unstoppable"
+      - "news"
+      - "explained"
+      - "analysis"
+      - "podcast"
+      - "interview"
+      - "commentary"
+      - "briefing"
+      - "weapon"
+      - "wreckage"
+      - "debris"
+      - "museum"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulation"
+      - "animation"
+      - "cgi"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "yt_thermal_shahed_air_to_air"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:shahed thermal drone night -news -explained"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason"]
+    include_keywords:
+      - "thermal"
+      - "infrared"
+      - "night"
+      - "shahed"
+      - "geran"
+      - "interceptor"
+      - "тепловізор"
+    exclude_keywords:
+      - "why "
+      - "how "
+      - "news"
+      - "explained"
+      - "review"
+      - "guide"
+      - "hunting"
+      - "hog"
+      - "deer"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-01-01"

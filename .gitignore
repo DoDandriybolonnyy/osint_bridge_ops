@@ -1,22 +1,38 @@
-# Секрети та Telegram-сесії (КРИТИЧНО)
+# Python / середовище
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Секрети, токени та сесії (КРИТИЧНО)
 .env
 .env.*
 !.env.example
 *.session
 *.session-journal
+*cookies*.txt
+reddit_cookies.txt
 
-# Дані, БД та тимчасові файли
+# Дані, відео, бази та ваги моделей
 data/
 *.db
-*.db-wal
-*.db-shm
-*.part
-*.log
+*.sqlite
+*.sqlite3
+*.mp4
+*.mkv
+*.avi
+*.mov
 *.pt
+*.onnx
+*.csv
+logs/
+*.log
 
-# Python та IDE
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
+# Редактори та ОС
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db

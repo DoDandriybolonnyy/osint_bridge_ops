@@ -64,7 +64,7 @@ class CoverageMatrixConfig(BaseModel):
 
 class SourceConfig(BaseModel):
     source_id: str
-    platform: Literal["telegram", "youtube", "stac"]
+    platform: Literal["telegram", "youtube", "stac", "reddit"]
     handle_or_query: str  # @channel, ytsearch або URL STAC API
     enabled: bool = True
     trust_tier: Literal["A", "B", "C"] = "B"
@@ -77,8 +77,7 @@ class SourceConfig(BaseModel):
     max_duration_sec: int = 600
     min_height_px: int = 480
     max_file_size_mb: int = 250
-    date_from: Optional[str] = None
-    # STAC-специфічні поля
+        # STAC-специфічні поля
     stac_collection: Optional[str] = None
     bbox: Optional[list[float]] = None       # [min_lon, min_lat, max_lon, max_lat]
     max_cloud_cover: float = 15.0
@@ -94,7 +93,7 @@ class SourcesRegistryConfig(BaseModel):
 class RawAssetRecord(BaseModel):
     asset_id: str                    # sha256(platform:source_id:external_post_id)
     source_id: str
-    platform: Literal["telegram", "youtube", "stac"]
+    platform: Literal["telegram", "youtube", "stac", "reddit"]
     external_post_id: str
     published_at: Optional[datetime] = None
     file_path: str

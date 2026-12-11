@@ -1,0 +1,766 @@
+sources:
+  # 1. YouTube Shorts / короткі перехоплення (EN)
+  - source_id: "yt_short_fpv_vs_shahed_en"
+    platform: "youtube"
+    handle_or_query: "ytsearch50:fpv interceptor shahed geran wild hornets sting"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "fpv_analog", "lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "sting", "interceptor", "wild hornets", "intercept", "shootdown", "takes down"]
+    exclude_keywords:
+      - "news"
+      - "explained"
+      - "analysis"
+      - "promo"
+      - "trailer"
+      - "animation"
+      - "cgi"
+      - "3d"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+      - "why "
+      - "how "
+      - "podcast"
+      - "interview"
+      - "factory"
+      - "inside the"
+      - "live test"
+      - "test flight"
+    min_duration_sec: 3
+    max_duration_sec: 60
+    min_height_px: 360
+    max_file_size_mb: 80
+    date_from: "2025-01-01"
+
+  # 2. YouTube проліт Шахеда з землі (Ground-to-Air, інший ракурс і масштаб)
+  - source_id: "yt_ground_to_air_shahed_flyover"
+    platform: "youtube"
+    handle_or_query: "ytsearch100:shahed 136 drone flying sky ukraine"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital"]
+    expected_biomes: ["urban_ruins", "arable_field"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "шахед", "flying", "sky", "spotted", "shot down", "uav"]
+    exclude_keywords:
+      - "sound effect"
+      - "sfx"
+      - "freesfx"
+      - "sound barrier"
+      - "beirut"
+      - "news"
+      - "explained"
+      - "animation"
+      - "cgi"
+      - "3d"
+      - "simulator"
+      - "dcs"
+      - "arma"
+      - "wreckage"
+      - "debris"
+      - "aftermath"
+      - "fire"
+      - "review"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 80
+    date_from: "2023-01-01"
+
+  - source_id: "yt_airdefense_shahed_shootdown"
+    platform: "youtube"
+    handle_or_query: "ytsearch100:shahed shot down manpads gepard air defense footage"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "shot down", "intercepted", "gepard", "manpads", "igla", "air defense"]
+    exclude_keywords:
+      - "sound effect"
+      - "sfx"
+      - "news"
+      - "explained"
+      - "analysis"
+      - "animation"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+      - "wreckage"
+      - "aftermath"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 80
+    date_from: "2024-01-01"
+
+  # 3. Прямий збір з конкретного YouTube-каналу (вставте реальний URL /videos або /shorts)
+  - source_id: "yt_ch_semenovych_shorts"
+    platform: "youtube"
+    handle_or_query: "https://www.youtube.com/channel/UC_GGrjU0NSbWgWc4o1hGDsg/shorts"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "шахед", "герань"]
+    exclude_keywords:
+      - "news"
+      - "explained"
+      - "analysis"
+      - "interview"
+      - "animation"
+      - "cgi"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+      - "iskander"
+      - "patriot"
+      - "ballistic"
+      - "aerial bomb"
+      - "comparison"
+      - "deploys"
+      - "tests "
+      - "rapid ranger"
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 100
+    date_from: "2025-01-01"
+
+  - source_id: "yt_ch_marinero_shorts"
+    platform: "youtube"
+    handle_or_query: "https://www.youtube.com/channel/UCGD0WmMST-vga1rVco2z98g/shorts"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "шахед", "герань"]
+    exclude_keywords:
+      - "news"
+      - "explained"
+      - "analysis"
+      - "interview"
+      - "animation"
+      - "cgi"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+      - "iskander"
+      - "patriot"
+      - "ballistic"
+      - "aerial bomb"
+      - "comparison"
+      - "deploys"
+      - "tests "
+      - "rapid ranger"
+
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 100
+    date_from: "2025-01-01"
+
+  - source_id: "yt_ch_battlefacts_shorts"
+    platform: "youtube"
+    handle_or_query: "https://www.youtube.com/channel/UCRjoMaxY4XxVhrDu9odl05g/shorts"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "шахед", "герань"]
+    exclude_keywords:
+      - "news"
+      - "explained"
+      - "analysis"
+      - "interview"
+      - "animation"
+      - "cgi"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+      - "iskander"
+      - "patriot"
+      - "ballistic"
+      - "aerial bomb"
+      - "comparison"
+      - "deploys"
+      - "tests "
+      - "rapid ranger"
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 100
+    date_from: "2024-01-01"
+
+  - source_id: "yt_ch_exalted_shorts"
+    platform: "youtube"
+    handle_or_query: "https://www.youtube.com/channel/UCb5odAu79dULglEsR5J7MZQ/shorts"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["urban_ruins", "arable_field"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "шахед", "герань"]
+    exclude_keywords:
+      - "news"
+      - "explained"
+      - "analysis"
+      - "interview"
+      - "animation"
+      - "cgi"
+      - "dcs"
+      - "arma"
+      - "war thunder"
+      - "simulator"
+      - "iskander"
+      - "patriot"
+      - "ballistic"
+      - "aerial bomb"
+      - "comparison"
+      - "deploys"
+      - "tests "
+      - "rapid ranger"
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 100
+    date_from: "2024-01-01"
+
+  - source_id: "yt_search_ua_interceptor_shahed"
+    platform: "youtube"
+    handle_or_query: "ytsearch80:перехоплювач збив шахед відео"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань", "geran", "sting"]
+    exclude_keywords: ["новини", "інтерв'ю", "аналітика", "подкаст", "зведення", "уламки", "наслідки"]
+    min_duration_sec: 5
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "yt_search_ua_mvg_shahed_night"
+    platform: "youtube"
+    handle_or_query: "ytsearch80:мобільна вогнева група збиття шахед"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань", "збиття", "бпла"]
+    exclude_keywords: ["новини", "інтерв'ю", "сюжет", "репортаж", "уламки", "наслідки"]
+    min_duration_sec: 5
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-01-01"
+
+  - source_id: "yt_search_jet_geran_intercept"
+    platform: "youtube"
+    handle_or_query: "ytsearch80:Sting OR P1-SUN interceptor drone Shahed Geran"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "sting", "p1-sun", "jetkiller"]
+    exclude_keywords: ["podcast", "explained", "analysis", "news", "interview", "update"]
+    min_duration_sec: 5
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_shahed_channel_01"
+    platform: "telegram"
+    handle_or_query: "REPLACE_CHANNEL_USERNAME"
+    enabled: false
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "герань", "shahed", "geran"]
+    exclude_keywords:
+      - "збір на"
+      - "банка"
+      - "монобанка"
+      - "карта тривог"
+      - "тривога"
+      - "інтерв'ю"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "дснс"
+      - "рекрутинг"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_shahed_interceptors_air"
+    platform: "telegram"
+    handle_or_query: "REPLACE_INTERCEPTOR_CHANNEL"
+    enabled: false
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "герань", "shahed", "geran"]
+    exclude_keywords:
+      - "збір на"
+      - "банка"
+      - "монобанка"
+      - "карта тривог"
+      - "інтерв'ю"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "дснс"
+      - "рекрутинг"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_shahed_flight_ground"
+    platform: "telegram"
+    handle_or_query: "REPLACE_FLYOVER_CHANNEL"
+    enabled: false
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["urban_ruins", "arable_field"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "герань", "проліт", "збиття"]
+    exclude_keywords:
+      - "карта тривог"
+      - "відбій"
+      - "рух бпла"
+      - "збір на"
+      - "банка"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "дснс"
+      - "пошкоджено"
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 120
+    date_from: "2025-01-01"
+
+  - source_id: "tg_ssternenko_interceptors"
+    platform: "telegram"
+    handle_or_query: "ssternenko"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "герань", "shahed", "шахедоріз"]
+    exclude_keywords:
+      - "банка"
+      - "монобанка"
+      - "інтерв'ю"
+      - "стрім"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "рекрутинг"
+      - "удару"
+      - "приліт"
+      - "прильот"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_kpszsu_airdefense"
+    platform: "telegram"
+    handle_or_query: "kpszsu"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "збиття", "перехопл"]
+    exclude_keywords:
+      - "карта тривог"
+      - "інтерв'ю"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "дснс"
+      - "привітання"
+      - "протягом "
+      - "сім днів"
+      - "знищено понад"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_milinua_shahed"
+    platform: "telegram"
+    handle_or_query: "milinua"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "герань", "shahed", "geran"]
+    exclude_keywords:
+      - "інтерв'ю"
+      - "подкаст"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "виставка"
+      - "🤔"
+      - "💬"
+      - "пояснюють"
+      - "представила"
+      - "навіщо"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_wild_hornets_interceptors"
+    platform: "telegram"
+    handle_or_query: "wild_hornets"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань", "sting"]
+    exclude_keywords:
+      - "збір"
+      - "інтерв'ю"
+      - "виставка"
+      - "подяка"
+      - "рекрутинг"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_robert_magyar_sbs"
+    platform: "telegram"
+    handle_or_query: "robert_magyar"
+    enabled: false
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "зведення"
+      - "звіт"
+      - "склад"
+      - "база"
+      - "збір"
+      - "рекрутинг"
+      - "інтерв'ю"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_operativnozsu_shahed"
+    platform: "telegram"
+    handle_or_query: "operativnoZSU"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["urban_ruins", "arable_field"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "влучив"
+      - "по будинку"
+      - "будинок"
+      - "постраждал"
+      - "поранен"
+      - "загибл"
+      - "дснс"
+      - "наслідки"
+      - "пожежа"
+      - "уламк"
+      - "пошкоджено"
+      - "тривога"
+      - "інтерв'ю"
+      - "вдарив"
+      - "приліт"
+      - "прильот"
+      - "понад "
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 120
+    date_from: "2025-06-01"
+
+  - source_id: "tg_exilenova_shahed"
+    platform: "telegram"
+    handle_or_query: "Exilenova_plus"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["urban_ruins", "arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "корито"
+      - "порт"
+      - "судно"
+      - "завод"
+      - "склад"
+      - "уламки"
+      - "наслідки"
+      - "пожежа"
+      - "влучив"
+      - "постраждал"
+      - "дснс"
+      - "прильот"
+      - "прилет"
+      - "черг"
+      - "ясность"
+      - "высотк"
+      - "висотк"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_usf_army_shahed"
+    platform: "telegram"
+    handle_or_query: "usf_army"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "зведення"
+      - "звіт"
+      - "рекрутинг"
+      - "інтерв'ю"
+      - "привітання"
+      - "завод"
+      - "склад"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_wararchive_shahed"
+    platform: "telegram"
+    handle_or_query: "WarArchive_ua"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "приліт"
+      - "прильот"
+      - "влучив"
+      - "влучання"
+      - "уламк"
+      - "наслідки"
+      - "пожежа"
+      - "будинок"
+      - "руйнуван"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_butusov_shahed"
+    platform: "telegram"
+    handle_or_query: "ButusovPlus"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "інтерв'ю"
+      - "стрім"
+      - "ефір"
+      - "розбір"
+      - "коментар"
+      - "збір"
+      - "влучив"
+      - "наслідки"
+      - "уламк"
+      - "пожежа"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "tg_supernova_shahed"
+    platform: "telegram"
+    handle_or_query: "Supernova_Plus"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["urban_ruins", "arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "алабуг"
+      - "елабуг"
+      - "политех"
+      - "завод"
+      - "сборщик"
+      - "плен"
+      - "прилет"
+      - "прильот"
+      - "приліт"
+      - "пожар"
+      - "пожежа"
+      - "обломк"
+      - "уламк"
+      - "последств"
+      - "наслідки"
+      - "дснс"
+      - "мчс"
+      - "склад"
+    min_duration_sec: 3
+    max_duration_sec: 90
+    min_height_px: 360
+    max_file_size_mb: 120
+    date_from: "2025-06-01"
+
+  - source_id: "tg_landforces_shahed"
+    platform: "telegram"
+    handle_or_query: "landforcesofukraine"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal"]
+    expected_biomes: ["arable_field", "forest_belt"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["шахед", "shahed", "герань"]
+    exclude_keywords:
+      - "інтерв'ю"
+      - "звернення"
+      - "привітання"
+      - "рекрутинг"
+      - "навчання"
+      - "зведення"
+      - "протягом "
+      - "повинні"
+    min_duration_sec: 3
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "reddit_combatfootage_shahed"
+    platform: "reddit"
+    handle_or_query: "CombatFootage"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "gerbera"]
+    exclude_keywords:
+      - "aftermath"
+      - "debris"
+      - "wreckage"
+      - "apartment"
+      - "residential"
+      - "building"
+      - "civilian"
+      - "factory"
+      - "interview"
+      - "hits "
+      - "struck"
+    min_duration_sec: 4
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "reddit_dronecombat_shahed"
+    platform: "reddit"
+    handle_or_query: "DroneCombat"
+    enabled: true
+    trust_tier: "A"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "gerbera"]
+    exclude_keywords:
+      - "aftermath"
+      - "debris"
+      - "wreckage"
+      - "apartment"
+      - "residential"
+      - "civilian"
+      - "factory"
+      - "strike on"
+    min_duration_sec: 4
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
+
+  - source_id: "reddit_ukrainewarvideo_shahed"
+    platform: "reddit"
+    handle_or_query: "UkraineWarVideoReport"
+    enabled: true
+    trust_tier: "B"
+    expected_sensors: ["eo_digital", "lwir_thermal", "fpv_analog"]
+    expected_biomes: ["arable_field", "forest_belt", "urban_ruins"]
+    expected_seasons: ["winter_snow", "mud_offseason", "green_summer"]
+    include_keywords: ["shahed", "geran", "gerbera"]
+    exclude_keywords:
+      - "aftermath"
+      - "debris"
+      - "wreckage"
+      - "apartment"
+      - "residential"
+      - "building"
+      - "civilian"
+      - "fire"
+      - "burning"
+      - "interview"
+      - "news"
+      - "report"
+    min_duration_sec: 4
+    max_duration_sec: 120
+    min_height_px: 360
+    max_file_size_mb: 150
+    date_from: "2025-06-01"
