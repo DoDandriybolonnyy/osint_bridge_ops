@@ -1,14 +1,25 @@
-pydantic>=2.7,<3.0
-PyYAML>=6.0,<7.0
-python-dotenv>=1.0,<2.0
-telethon>=1.36,<2.0
-PySocks>=1.7,<2.0
-yt-dlp>=2025.1.1
-pystac-client>=0.8,<1.0
-rasterio>=1.4,<2.0
-numpy>=1.26,<3.0
-Pillow>=10.4,<12.0
-pytest>=8.3,<9.0
-pytest-asyncio>=0.24,
-opencv-python-headless>=4.10,<5.0
-open-clip-torch>=2.26,<3.0
+# Core & Configuration
+pydantic>=2.7.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.1
+
+# Harvesters (Telegram, YouTube, Reddit, STAC)
+telethon>=1.36.0
+yt-dlp>=2025.1.0
+curl_cffi>=0.7.0
+requests>=2.32.0
+
+# Frame Extraction & Quality Gates
+numpy>=1.26.0
+opencv-python-headless>=4.10.0
+Pillow>=10.4.0
+scikit-image>=0.24.0
+imagehash>=4.3.1
+
+# Dedup & Screening (OpenCLIP + YOLO11)
+torch>=2.3.0
+open-clip-torch>=2.26.0
+ultralytics>=8.3.0
+
+# Testing
+pytest>=8.2.0
